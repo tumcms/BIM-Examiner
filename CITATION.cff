@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use BIM Examiner in your work, please cite the paper below."
+title: "BIM Examiner"
+type: software
+authors:
+  - family-names: Wrabel
+    given-names: Tamira
+  - family-names: Wolf
+    given-names: Nepomuk
+repository-code: "https://github.com/tumcms/BIM-Examiner"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "A Standards-Based Framework for Automated IFC Model Assessment for large datasets in research and teaching"
+  authors:
+    - family-names: Wrabel
+      given-names: Tamira
+    - family-names: Wolf
+      given-names: Nepomuk
+  collection-title: "Proceedings of the 37th Forum Bauinformatik"
+  year: 2026
+  conference:
+    name: "37th Forum Bauinformatik"
+    city: Rostock
+    country: DE
+

@@ -1,0 +1,68 @@
+networks:
+  bim-examiner-app:
+    external: true
+    name: bim-examiner-app
+
+volumes:
+  bim-examiner-database:
+  uploads:
+
+services:
+  bim-examiner-database:
+    image: postgres:16
+    container_name: bim-examiner-database
+    environment:
+      POSTGRES_DB: bimexaminer
+      POSTGRES_USER: bimexaminer
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - bim-examiner-database:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - bim-examiner-app
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bimexaminer -d bimexaminer"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  bim-examiner-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bim-examiner-backend
+    environment:
+      APP_NAME: "BIM Examiner API"
+      CORS_ORIGINS: "http://localhost:5173"
+      DB_URL: "postgresql+psycopg://bimexaminer:${POSTGRES_PASSWORD}@bim-examiner-database:5432/bimexaminer"
+      DATA_DIR: "/data"
+      XKT_CONVERSION_TIMEOUT_S: "1200"
+    depends_on:
+      bim-examiner-database:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - uploads:/data
+    networks:
+      - bim-examiner-app
+    restart: unless-stopped
+
+  bim-examiner-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile  
+    container_name: bim-examiner-frontend
+    environment:  
+      VITE_API_BASE_URL: "http://localhost:8000"  
+    ports:
+
+      - "5173:5173"
+    depends_on:
+      - bim-examiner-backend
+    networks:
+      - bim-examiner-app
+    restart: unless-stopped

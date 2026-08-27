@@ -1,0 +1,44 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Uploaded or generated BIM/research data
+/data/
+/uploads/
+/local-test-data/
+# Local track-changes manuscript; cite the published paper instead.
+/FBI_*.pdf
+*.ifc
+*.ifczip
+*.xkt
+*.bcf
+*.bcfzip
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+*.db
+
+# Node / frontend
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
